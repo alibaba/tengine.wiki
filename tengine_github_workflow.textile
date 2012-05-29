@@ -1,0 +1,45 @@
+
+1. fork 出当前tengine的代码库（ https://github.com/taobao/tengine ）。
+
+2. 在本地建立你的tengine代码库，添加上游代码源，以便合并
+$git clone git@github.com:yourname/tengine.git
+$cd tengine
+$git remote add taobao git://github.com/taobao/tengine.git
+$git fetch taobao
+
+3. master分支合并上游源
+$git checkout master
+$git fetch taobao
+$git merge taobao/master
+
+4. 修改代码
+$git checkout master
+$git checkout -b topic
+修改代码完毕，可以本地多次commit
+
+5. 提交初始pull request
+在网页上https://github.com/yourname/tengine/pull/new/master上向taobao的tengine源发出pull request。pull request时加上一些描述信息。
+
+6. 评论和修改
+这时taobao的tengine成员应该都会收到pull request的信息，可以对其进行评论。
+pull request的发出者对意见进行修改，直至有成员同意ship。
+
+7. 提交最终pull request
+$git checkout master
+$git checkout -b final
+$git diff master topic > new.patch
+$git apply new.patch
+$git add NEW_ADD_FILES
+$git commit -a -m "your commit"
+
+在网页上https://github.com/yourname/tengine/pull/new/master上向taobao的tengine源再次发出pull request。pull request时加上一些描述信息。
+
+8. tengine成员对第7步的pull request进行合并，至此一个新功能加入。
+
+9. 原作者重新初始化环境
+$git branch -D topic
+$git branch -D final
+$git checkout master
+$git fetch taobao
+$git merge taobao/master
+
