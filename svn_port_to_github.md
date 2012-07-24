@@ -2,7 +2,7 @@ svn迁移到github上的简易方法(以tengine为例子)
 
 1. svn代码库转换成git
 
-    git svn clone http://code.taobao.org/svn/tengine
+    git svn clone http://code.taobao.org/svn/tengine/trunk tengine
 
 2. 添加github上的代码库位置
 
