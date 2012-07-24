@@ -15,10 +15,13 @@ svn迁移到github上的简易方法(以tengine为例子)
 4. svn有更新，想push到github上：
 
     git svn rebase
+
     git push taobao master:master
 
 5. git有更新，想update到svn上：
 
     git fetch taobao
+
     git merge taobao/master
+
     git svn dcommit
