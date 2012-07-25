@@ -4,7 +4,7 @@ svn迁移到github上的简易方法(以tengine为例子)
 
     git svn clone http://code.taobao.org/svn/tengine/trunk tengine
 
-2. 添加github上的代码库位置
+2. 添加github上的代码库位置 （如果taobao代码库里还没有这个项目，请在自己名下先建立这个项目，然后再transfer到taobao名下）
 
     git remote add taobao git@github.com:taobao/tengine.git
 
