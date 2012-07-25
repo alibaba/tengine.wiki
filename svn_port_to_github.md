@@ -2,7 +2,7 @@ svn迁移到github上的简易方法(以tengine为例子)
 
 0. 向叔度申请加入taobao这个组织
 
-1. svn代码库转换成git
+1. svn代码库转换成git （如果命令失败，可能得需要安装git和git-svn这两个包）
 
     git svn clone http://code.taobao.org/svn/tengine/trunk tengine
 
