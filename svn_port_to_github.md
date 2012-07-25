@@ -27,3 +27,7 @@ svn迁移到github上的简易方法(以tengine为例子)
     git merge taobao/master
 
     git svn dcommit
+
+tips：
+1. git svn需要安装git-svn，公司内部的源没有的，可以自己去centos的源里下。
+2. 可能上面的方法会出现git push fatal http request failed的错误，可以试用下ssh的模式而不是https的模式，具体看github的说明文档https://help.github.com/articles/generating-ssh-keys
