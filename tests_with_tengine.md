@@ -2,7 +2,35 @@
 Tengine目前的测试库包含两个部分：nginx-tests (http://mdounin.ru/hg/nginx-tests/) 和 test-nginx (http://search.cpan.org/dist/Test-Nginx/) ，前者是Maxim Dounin 开发的，后者是agentzh开发的。
 
 ## 测试库的位置
-所有的测试代码位于tengine/tests目录下面。
+所有的测试代码位于tengine/tests目录下面。其总体目录是这样的
+
+
+    tests
+    ├── nginx-tests
+    │   ├── cases
+    │   └── nginx-tests
+    │       └── lib
+    │           ├── Test
+    │           │   └── Nginx
+    │           └── Time
+    └── test-nginx
+        ├── cases
+        │   ├── lua-tests
+        │   │   ├── 023-rewrite
+        │   │   ├── 024-access
+        │   │   └── lib
+        │   └── ngx_http_upstream_check_module
+        └── test-nginx
+            ├── inc
+            │   ├── Module
+            │   │   └── Install
+            │   └── Test
+            │       ├── Base
+            │       └── Builder
+            ├── lib
+            │   └── Test
+            │       └── Nginx
+            └── t
 
 ## 如何使用nginx-tests
 nginx-tests测试集的代码位于tengine/tests/nginx-tests里面，其中tengine/tests/nginx-tests/nginx-tests是Maxim针对Nginx官方的测试集位置，下面的lib目录是nginx-tests库的位置。
