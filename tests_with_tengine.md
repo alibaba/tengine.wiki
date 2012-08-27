@@ -51,6 +51,7 @@ TEST_NGINX_BINARY指向的是Tengine二进制代码的路径。
 test-nginx测试集的代码位于tengine/tests/test-nginx里面，其中test-nginx目录是测试库的位置，cases目录是Tengine测试集的位置。
 
 test-nginx测试库的依赖比较多，可以把cases目录软连接到test-nginx进行测试:
+
    ln -s tengine/tests/test-nginx/cases tengine/tests/test-nginx/test-nginx/cases
 
 然后，在test-nginx目录下面，就可以跑测试集了：
