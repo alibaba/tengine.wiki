@@ -31,6 +31,8 @@ TEST_NGINX_BINARY指向的是Tengine二进制代码的路径。
     %%TEST_GLOBALS%%
     %%TEST_GLOBALS_DSO%%
 
+***
+
 ## 如何使用test-nginx
 test-nginx测试集的代码位于tengine/tests/test-nginx里面，其中test-nginx目录是测试库的位置，cases目录是Tengine测试集的位置。
 
@@ -52,6 +54,14 @@ lua模块的测试集依赖比较多，可以参考这里的文档：http://wiki
 
     PATH=/path/to/nginx/sbin:$PATH prove -r cases/lua-tests/
 
+### 如何测试DSO模块
+
+test-nginx可以支持在测试脚本里面编译动态模块，然后进行加载使用，所以你需要指定模块的源代码目录，可以通过 TEST_NGINX_DSO_PATH这个变量来指定，它也是test-nginx测试库开关DSO测试的变量。比如：
+
+    TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -r dso_cases/footer.t
+    TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -r dso_cases/syslog.t
+    TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -r dso_cases/user_agent.t
+    TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx TEST_NGINX_SLEEP_BEFORE=6 TEST_NGINX_USE_HUP=1 prove -r cases/ngx_http_upstream_check_module
 
 
 
