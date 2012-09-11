@@ -2,36 +2,7 @@
 Tengine目前的测试库包含两个部分：nginx-tests (http://mdounin.ru/hg/nginx-tests/) 和 test-nginx (http://search.cpan.org/dist/Test-Nginx/) ，前者是Maxim Dounin 开发的，后者是agentzh开发的。Tengine开发者可以根据自己的喜好，选择相应的测试库。
 
 ## 测试库的位置
-所有的测试代码位于tengine/tests目录下面。其总体目录是这样的
-
-    tests
-    ├── nginx-tests
-    │   ├── cases
-    │   └── nginx-tests
-    │       └── lib
-    │           ├── Test
-    │           │   └── Nginx
-    │           └── Time
-    └── test-nginx
-        ├── cases
-        │   ├── lua-tests
-        │   │   ├── 023-rewrite
-        │   │   ├── 024-access
-        │   │   └── lib
-        │   └── ngx_http_upstream_check_module
-        └── test-nginx
-            ├── inc
-            │   ├── Module
-            │   │   └── Install
-            │   └── Test
-            │       ├── Base
-            │       └── Builder
-            ├── lib
-            │   └── Test
-            │       └── Nginx
-            └── t
-
-所有的测试脚本都是perl写的，后缀名为.t，可以用prove命令进行测试。
+所有的测试代码位于tengine/tests目录下面。所有的测试脚本都是perl写的，后缀名为.t，可以用prove命令进行测试。
 
 ## 如何使用nginx-tests
 nginx-tests测试集的代码位于tengine/tests/nginx-tests里面，其中nginx-tests目录下面的测试代码是Maxim针对Nginx官方的测试集，lib目录是nginx-tests测试库的位置。
@@ -46,6 +17,19 @@ Tengine的测试集位于cases目录下面，在测试时可能缺失上述lib�
     TEST_NGINX_BINARY=/path/to/your/nginx/sbin/nginx prove nginx-tests
 
 TEST_NGINX_BINARY指向的是Tengine二进制代码的路径。
+
+### 如何测试DSO模块
+在测试命令中加入 TEST_NGINX_DSO=1 这个环境变量，比如：
+
+     TEST_NGINX_DSO=1 TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove cases
+     TEST_NGINX_DSO=1 TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove dso-nginx-tests
+
+如果你的测试脚本需要支持DSO，首先需要动态编译好，放入模块的动态编译模块目录，然后在测试脚本里加上以下类似语句(请参考dso-nginx-tests目录下面的测试用例)：
+
+    $t->set_dso("ngx_http_example_module", "ngx_http_example_module.so");
+    ...
+    %%TEST_GLOBALS%%
+    %%TEST_GLOBALS_DSO%%
 
 ## 如何使用test-nginx
 test-nginx测试集的代码位于tengine/tests/test-nginx里面，其中test-nginx目录是测试库的位置，cases目录是Tengine测试集的位置。
