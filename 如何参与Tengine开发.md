@@ -24,7 +24,7 @@
 这个时候你就可以进行你的修改了。你可以可以本地多次commit
 
 5. push代码到你的代码库，把本地的topic分支push到远端的topic分支
-    $ git push origin topic:topic
+     $ git push origin topic:topic
 
 5. 提交初始pull request
 在网页上https://github.com/yourname/tengine/pull/new/master上向taobao的tengine源发出pull request。pull request时加上一些描述信息。
