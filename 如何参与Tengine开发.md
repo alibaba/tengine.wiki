@@ -34,7 +34,7 @@
      $ git push origin topic:topic
 
 ## 6. 提交初始pull request
-在网页上https://github.com/yourname/tengine/pull/new/master上向taobao的tengine源发出pull request。pull request时加上一些描述信息。
+在网页上https://github.com/yourname/tengine/pull/new/master 上向taobao的tengine源发出pull request。pull request时加上一些描述信息。
 
 ## 7. 评论和修改
 这时taobao的tengine成员应该都会收到pull request的信息，可以对其进行评论。
@@ -49,7 +49,7 @@ pull request的发出者对意见进行修改，直至有成员同意提交。
     $ git add NEW_ADD_FILES
     $ git commit -a -m "your commit"
 
-在网页上https://github.com/yourname/tengine/pull/new/master上向taobao的tengine源再次发出pull request。pull request时加上一些描述信息。
+在网页上https://github.com/yourname/tengine/pull/new/master 上向taobao的tengine源再次发出pull request。pull request时加上一些描述信息。
 
 ## 9. tengine成员对第7步的pull request进行合并，至此一个新功能加入。
 
