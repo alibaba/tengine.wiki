@@ -53,10 +53,10 @@ pull request的发出者对意见进行修改，直至有成员同意提交。
 
 ## 9. tengine成员对第7步的pull request进行合并，至此一个新功能加入。
 
-## 原作者重新初始化环境, 准备修改新的代码
+## 10. 原作者重新初始化环境, 准备修改新的代码
 
-   $ git branch -D topic
-   $ git branch -D final
-   $ git fetch taobao
-   $ git checkout -b topic taobao/master
+    $ git branch -D topic
+    $ git branch -D final
+    $ git fetch taobao
+    $ git checkout -b topic taobao/master
 
