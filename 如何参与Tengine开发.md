@@ -42,8 +42,9 @@ pull request的发出者对意见进行修改，直至有成员同意提交。
 
 ## 8. 为了给上游一个干净的commit日志，我们建议本地把所有的修改都集中到一个commit中，然后提交最终pull request
 
-    $ git checkout master
-    $ git checkout -b final
+    $ git fetch taobao
+    $ git merge taobao/master
+    $ git checkout -b final taobao/master
     $ git diff master topic > new.patch
     $ patch -p1 < new.patch
     $ git add NEW_ADD_FILES
