@@ -45,7 +45,7 @@ pull request的发出者对意见进行修改，直至有成员同意提交。
     $ git fetch taobao
     $ git merge taobao/master
     $ git checkout -b final taobao/master
-    $ git diff master topic > new.patch
+    $ git diff final topic > new.patch
     $ patch -p1 < new.patch
     $ git add NEW_ADD_FILES
     $ git commit -a -m "your commit"
