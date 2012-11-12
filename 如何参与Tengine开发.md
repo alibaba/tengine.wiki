@@ -1,4 +1,4 @@
-## 1. fork出当前tengine的代码库（https://github.com/taobao/tengine）。
+## 1. fork出当前tengine的代码库（https://github.com/taobao/tengine ）。
 
 ## 2. 在本地建立你的tengine代码库，添加上游代码源，以便合并
 
