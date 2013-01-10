@@ -1,4 +1,4 @@
-## 1. fork出当前tengine的代码库（https://github.com/taobao/tengine ）。
+## 1. 点击项目右上角的fork按钮，fork出当前tengine的代码库（https://github.com/taobao/tengine ）。
 
 ## 2. 在本地建立你的tengine代码库，添加上游代码源，以便合并
 
@@ -11,7 +11,7 @@
     $ git branch
     *master
 
-这时你可以看到有两个remote代码库：一个是origin，一个是taobao
+有两个remote代码库：一个是origin，一个是taobao：
 
     $ git config -l
     remote.origin.url=git@github.com:yourname/tengine.git
@@ -19,7 +19,7 @@
     remote.taobao.url=git://github.com/taobao/tengine.git
     remote.taobao.fetch=+refs/heads/*:refs/remotes/taobao/*
 
-## 3. 更新上游源代码
+## 3. 更新获取上游源代码
 
     $ git fetch taobao
 
@@ -27,14 +27,14 @@
 
     $ git checkout -b topic taobao/master
 
-这个时候你就可以进行你的修改了。你可以可以本地多次commit
+这个时候你就可以进行你的修改了。你可以本地多次commit。
 
-## 5. push代码到你的代码库，把本地的topic分支push到远端的topic分支
+## 5. push代码到你的代码库，把本地的topic分支push到你远端的topic分支
 
      $ git push origin topic:topic
 
 ## 6. 提交初始pull request
-在网页上https://github.com/yourname/tengine/pull/new/master 上向taobao的tengine源发出pull request。pull request时加上一些描述信息。
+在网页上https://github.com/yourname/tengine/pull/new/topic 上向taobao tengine源的master分支发出pull request。pull request时你可以加上一些描述信息。
 
 ## 7. 评论和修改
 这时taobao的tengine成员应该都会收到pull request的信息，可以对其进行评论。
@@ -46,11 +46,10 @@ pull request的发出者对意见进行修改，直至有成员同意提交。
     $ git merge taobao/master
     $ git checkout -b final taobao/master
     $ git diff final topic > new.patch
-    $ patch -p1 < new.patch
-    $ git add NEW_ADD_FILES
+    $ patch apply new.patch
     $ git commit -a -m "your commit"
 
-在网页上https://github.com/yourname/tengine/pull/new/master 上向taobao的tengine源再次发出pull request。pull request时加上一些描述信息。
+在网页上https://github.com/yourname/tengine/pull/new/topic 上向taobao的tengine源再次发出pull request。pull request时可以加上一些描述信息。
 
 ## 9. tengine成员对第7步的pull request进行合并，至此一个新功能加入。
 
