@@ -4,16 +4,23 @@ Tengine目前的测试库包含两个部分：nginx-tests (http://mdounin.ru/hg/
 ## 测试库的位置
 所有的测试代码位于tengine/tests目录下面。所有的测试脚本都是perl写的，后缀名为.t，可以用prove命令进行测试。
 
+## make test指令
+现在Tengine已经支持make test，可以直接在tengine的源代码根目录运行：
+
+     make test
+
+如果有任何错误，你可以往https://github.com/taobao/tengine/issues 报告bug。
+
 ## 如何使用nginx-tests
 nginx-tests测试集的代码位于tengine/tests/nginx-tests里面，其中nginx-tests目录下面的测试代码是Maxim针对Nginx官方的测试集，lib目录是nginx-tests测试库的位置。
 
-Tengine的测试集位于cases目录下面，在测试时可能缺失上述lib目录，你可以把lib目录直接软连接到cases目录下面：
+Tengine的测试集位于cases目录下面，在测试时可能缺失上述lib目录，你可以把在prove命令的-I选项中加入lib目录：
   
-    ln -s tengine/tests/nginx-tests/nginx-tests/lib tengine/tests/nginx-tests/cases/lib
+    -I /path/to/tests/nginx-tests/nginx-tests/lib 
 
 当你安装了Tengine以后，就可以运行nginx-tests的测试集合了。下面是测试的命令：
  
-    TEST_NGINX_BINARY=/path/to/your/nginx/sbin/nginx prove cases
+    TEST_NGINX_BINARY=/path/to/your/nginx/sbin/nginx prove -I nginx-tests/lib cases
     TEST_NGINX_BINARY=/path/to/your/nginx/sbin/nginx prove nginx-tests
 
 TEST_NGINX_BINARY指向的是Tengine二进制代码的路径。
@@ -62,7 +69,6 @@ test-nginx可以支持在测试脚本里面编译动态模块，然后进行加�
     TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -r dso_cases/syslog.t
     TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -r dso_cases/user_agent.t
     TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx TEST_NGINX_SLEEP_BEFORE=6 TEST_NGINX_USE_HUP=1 prove -r cases/ngx_http_upstream_check_module
-
 
 
 
