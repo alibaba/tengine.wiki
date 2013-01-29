@@ -28,8 +28,8 @@ TEST_NGINX_BINARY指向的是Tengine二进制代码的路径。
 ### 如何测试DSO模块
 在测试命令中加入 TEST_NGINX_DSO=1 这个环境变量，比如：
 
-     TEST_NGINX_DSO=1 TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove cases
-     TEST_NGINX_DSO=1 TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove dso-nginx-tests
+     TEST_NGINX_DSO=1 TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -I nginx-tests/lib cases
+     TEST_NGINX_DSO=1 TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -I nginx-tests/lib dso-nginx-tests
 
 如果你的测试脚本需要支持DSO，首先需要动态编译好，放入模块的动态编译模块目录，然后在测试脚本里加上以下类似语句(请参考dso-nginx-tests目录下面的测试用例)：
 
@@ -69,7 +69,6 @@ test-nginx可以支持在测试脚本里面编译动态模块，然后进行加�
     TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -r dso_cases/syslog.t
     TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx prove -r dso_cases/user_agent.t
     TEST_NGINX_DSO_PATH=/path/to/dso/module/source/ TEST_NGINX_BINARY=/path/to/nginx/sbin/nginx TEST_NGINX_SLEEP_BEFORE=6 TEST_NGINX_USE_HUP=1 prove -r cases/ngx_http_upstream_check_module
-
 
 
 
