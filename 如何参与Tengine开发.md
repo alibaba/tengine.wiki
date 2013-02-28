@@ -1,10 +1,10 @@
-## 1. 点击项目右上角的fork按钮，fork出当前tengine的代码库（https://github.com/taobao/tengine ）。
+## 1. 点击项目右上角的fork按钮，fork出当前tengine的代码库（https://github.com/alibaba/tengine ）。
 
 ## 2. 在本地建立你的tengine代码库，添加上游代码源，以便合并
 
     $ git clone git@github.com:yourname/tengine.git
     $ cd tengine
-    $ git remote add taobao git://github.com/taobao/tengine.git
+    $ git remote add taobao git://github.com/alibaba/tengine.git
 
 这时你可以看到本地只有一个master分支：
 
@@ -16,8 +16,8 @@
     $ git config -l
     remote.origin.url=git@github.com:yourname/tengine.git
     remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
-    remote.taobao.url=git://github.com/taobao/tengine.git
-    remote.taobao.fetch=+refs/heads/*:refs/remotes/taobao/*
+    remote.taobao.url=git://github.com/alibaba/tengine.git
+    remote.taobao.fetch=+refs/heads/*:refs/remotes/alibaba/*
 
 ## 3. 更新获取上游源代码
 
@@ -59,4 +59,3 @@ pull request的发出者对意见进行修改，直至有成员同意提交。
     $ git branch -D final
     $ git fetch taobao
     $ git checkout -b topic taobao/master
-
