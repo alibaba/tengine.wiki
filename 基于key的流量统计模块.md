@@ -11,7 +11,7 @@
 * 状态为其他的请求总数
 * 总rt
 
-### 能够支持多个统计，每个统计可以指定条件进行分类：
+### 能够支持多个统计，每个统计可以指定条件进行分类
 * 按域名
 * 按location
 * 按用户
@@ -30,3 +30,27 @@
 > 
 >     req_status server;
 > }
+
+建立一个名为server的统计组，组内的key是"$host,$server_addr:$server_port"，对于所有HTTP请求开启按此key的分类统计，并对外提供/us接口展现统计结果。
+
+### 指令
+
+指令：req_status_zone zone_name value size;
+默认值：无
+范围：main
+
+创建统计使用的共享内存。zone_name是共享内存的名称，value设置用于计算共享内存的key的内容，支持变量。size是共享内存的大小。
+举例：
+req_status_zone server "$host$uri" 10M;
+
+指令：req_status zone_name1 [zone_name2 [zone_name3]];
+默认值：无
+范围：main、srv、loc
+
+开启统计，可以指定同时统计多个目标，每一个zone_name对应一个目标。
+
+指令：req_status_show [zone_name1 [zone_name2 [...]]];
+默认值：所有建立的共享内存目标
+范围：loc
+
+指定访问此location时返回request统计状态。可指定返回部分目标的统计结果。
