@@ -37,22 +37,28 @@ http {
 
 ### 指令
 
+<pre>
 指令：req_status_zone zone_name value size;
 默认值：无
 范围：main
+</pre>
 
 创建统计使用的共享内存。zone_name是共享内存的名称，value设置用于计算共享内存的key的内容，支持变量。size是共享内存的大小。
 举例：
 req_status_zone server "$host$uri" 10M;
 
+<pre>
 指令：req_status zone_name1 [zone_name2 [zone_name3]];
 默认值：无
 范围：main、srv、loc
+</pre>
 
 开启统计，可以指定同时统计多个目标，每一个zone_name对应一个目标。
 
+<pre>
 指令：req_status_show [zone_name1 [zone_name2 [...]]];
 默认值：所有建立的共享内存目标
 范围：loc
+</pre>
 
 指定访问此location时返回request统计状态。可指定返回部分目标的统计结果。
