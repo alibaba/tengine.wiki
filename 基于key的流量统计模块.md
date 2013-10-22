@@ -21,15 +21,17 @@
 
 ## 使用
 ### 范例
-> http {
->     req_status_zone server "$host,$server_addr:$server_port" 10M;
->     server {
->        location /us {
->            req_status_show;
->     }
-> 
->     req_status server;
-> }
+<pre>
+http {
+    req_status_zone server "$host,$server_addr:$server_port" 10M;
+    server {
+       location /us {
+           req_status_show;
+    }
+
+    req_status server;
+}
+</pre>
 
 建立一个名为server的统计组，组内的key是"$host,$server_addr:$server_port"，对于所有HTTP请求开启按此key的分类统计，并对外提供/us接口展现统计结果。
 
