@@ -68,14 +68,14 @@ req_status_zone server "$host$uri" 10M;
 <pre>
 key,bytes_in_total,bytes_out_total,conn_total,req_total,2xx,3xx,4xx,5xx,others,rt
 </pre>
-key               定义的键的解析值，如果key中含有","，会原样输出
-bytes_in_total    从客户端接收流量总和
-bytes_out_total   发送到客户端流量总和
-conn_total        处理过的连接总数
-req_total         处理过的总请求数
-2xx               响应状态为2xx的请求总数
-3xx               响应状态为3xx的请求总数
-4xx               响应状态为4xx的请求总数
-5xx               响应状态为5xx的请求总数
-others            响应状态为其他的请求总数
-rt                处理过的请求的总处理时间
+* key               定义的键的解析值，如果key中含有","，会原样输出
+* bytes_in_total    从客户端接收流量总和
+* bytes_out_total   发送到客户端流量总和
+* conn_total        处理过的连接总数
+* req_total         处理过的总请求数
+* 2xx               响应状态为2xx的请求总数
+* 3xx               响应状态为3xx的请求总数
+* 4xx               响应状态为4xx的请求总数
+* 5xx               响应状态为5xx的请求总数
+* others            响应状态为其他的请求总数
+* rt                处理过的请求的总处理时间
