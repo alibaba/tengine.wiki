@@ -1,5 +1,7 @@
 ## Milestone: 2.2.1
 
+Due in 2017/09/30
+
 Status: on-going development
 
 planned features and improvements:
