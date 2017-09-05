@@ -4,7 +4,7 @@ Due in 2017/09/30
 
 Status: on-going development
 
-planned features and improvements:
+[planned features and improvements](https://github.com/alibaba/tengine/milestone/11):
  * ngx_slab_stat module: shared memory statistics: see [pr#925](https://github.com/alibaba/tengine/pull/925)
  * dns cache for starting tengine: see [pr#923](https://github.com/alibaba/tengine/pull/923)
  * built-in log rotation
