@@ -7,5 +7,3 @@ Homepage: http://tengine.taobao.org
 [How to test](https://github.com/alibaba/tengine/wiki/tests_with_tengine) <br/>
 [Roadmap](https://github.com/alibaba/tengine/wiki/Roadmap)  <br/>
 [社区化发展](https://github.com/alibaba/tengine/wiki/%E7%A4%BE%E5%8C%BA%E5%8C%96%E5%8F%91%E5%B1%95)  <br/>
-
-[开发文档:条件日志](https://github.com/alibaba/tengine/wiki/%E6%9D%A1%E4%BB%B6%E6%97%A5%E5%BF%97)  <br/>
