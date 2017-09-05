@@ -3,7 +3,7 @@ Homepage: http://tengine.taobao.org
 
 [Introduction](https://github.com/alibaba/tengine/wiki/Introduction) <br/>
 [Features](https://github.com/alibaba/tengine/wiki/Features) <br/>
-[How to contribute](https://github.com/alibaba/tengine/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8ETengine%E5%BC%80%E5%8F%91)  <br/>
-[How to test](https://github.com/alibaba/tengine/wiki/tests_with_tengine) <br/>
+[How to contribute](https://github.com/alibaba/tengine/wiki/How-to-contribute)  <br/>
+[How to test](https://github.com/alibaba/tengine/wiki/How-to-test) <br/>
 [Roadmap](https://github.com/alibaba/tengine/wiki/Roadmap)  <br/>
 [社区化发展](https://github.com/alibaba/tengine/wiki/%E7%A4%BE%E5%8C%BA%E5%8C%96%E5%8F%91%E5%B1%95)  <br/>
