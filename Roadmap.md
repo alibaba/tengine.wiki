@@ -2,7 +2,7 @@
 
 Due in 2017/09/30
 
-Status: on-going development
+Status: released
 
 [planned features and improvements](https://github.com/alibaba/tengine/milestone/11):
  * ngx_slab_stat module: shared memory statistics: see [pr#925](https://github.com/alibaba/tengine/pull/925)
