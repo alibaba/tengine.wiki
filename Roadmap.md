@@ -1,3 +1,12 @@
+## Milestone: 2.2.2
+
+Due in 2017/12/30
+
+Status: on-going development
+
+[planned features and improvements](https://github.com/alibaba/tengine/milestone/12):
+ * per-vhost upstream keepalive connection cache: see [pr#673](https://github.com/alibaba/tengine/pull/673) 
+
 ## Milestone: 2.2.1
 
 Due in 2017/09/30
