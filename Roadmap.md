@@ -2,7 +2,7 @@
 
 Due in 2017/12/30
 
-Status: on-going development
+Status: released
 
 [planned features and improvements](https://github.com/alibaba/tengine/milestone/12):
  * per-vhost upstream keepalive connection cache: see [pr#673](https://github.com/alibaba/tengine/pull/673) 
