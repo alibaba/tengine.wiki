@@ -4,7 +4,7 @@ Due in <2018/4~2018/5>
 
 Status: on-going development
 
-[planned features and improvements](https://github.com/alibaba/tengine/milestone/):
+"s:
  * added C macros for core module enhancements: see https://github.com/alibaba/tengine/pull/1026
  * added C macro for input body filter: https://github.com/alibaba/tengine/pull/1020
 
