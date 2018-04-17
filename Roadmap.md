@@ -1,3 +1,13 @@
+## Milestone: <new version>
+
+Due in <2018/4~2018/5>
+
+Status: on-going development
+
+[planned features and improvements](https://github.com/alibaba/tengine/milestone/):
+ * added C macros for core module enhancements: see https://github.com/alibaba/tengine/pull/1026
+ * added C macro for input body filter: https://github.com/alibaba/tengine/pull/1020
+
 ## Milestone: 2.2.2
 
 Due in 2017/12/30
