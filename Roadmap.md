@@ -5,8 +5,8 @@ Due in <2018/4~2018/5>
 Status: on-going development
 
 planned features and improvements:
- * `done` added C macros for core module enhancements: see https://github.com/alibaba/tengine/pull/1026
- * `done` added C macro for input body filter: https://github.com/alibaba/tengine/pull/1020
+ * `done` added C macros for core module enhancements: [pr#1026](https://github.com/alibaba/tengine/pull/1026)
+ * `done` added C macro for input body filter: [pr#1020](https://github.com/alibaba/tengine/pull/1020)
  * added C macros for other tengine enhancements
  * merged nginx-1.3.x
 
