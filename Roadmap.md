@@ -16,7 +16,7 @@ Due in 2017/12/30
 
 Status: released
 
-[planned features and improvements](https://github.com/alibaba/tengine/milestone/12) 
+[planned features and improvements](https://github.com/alibaba/tengine/milestone/12?close=1) 
 
 ## Milestone: 2.2.1
 
