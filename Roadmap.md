@@ -1,6 +1,6 @@
 ## Milestone: <new version>
 
-Due in <2018/4~2018/5>
+Due in <2018/4~2018/7>
 
 Status: on-going development
 
