@@ -10,6 +10,8 @@ planned features and improvements:
  * added C macros for other tengine enhancements
  * merged nginx-1.3.x
 
+Have merged patches for this new version: https://github.com/alibaba/tengine/milestone/13?closed=1
+
 ## Milestone: 2.2.2
 
 Due in 2017/12/30
