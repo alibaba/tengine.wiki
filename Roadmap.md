@@ -1,4 +1,4 @@
-## Milestone: <new version>
+## Milestone: `<new version>`
 
 Due in <2018/4~2018/7>
 
