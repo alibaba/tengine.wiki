@@ -10,7 +10,7 @@ planned features and improvements:
  * added C macros for other tengine enhancements
  * `done` merged nginx-1.15.x: [pr#1151](https://github.com/alibaba/tengine/pull/1151)
 
-Have merged patches for this new version: https://github.com/alibaba/tengine/milestone/13?closed=1
+Have merged patches for this new version: [2.3.0 pull requests](https://github.com/alibaba/tengine/milestone/13?closed=1)
 
 ## Milestone: 2.2.2
 
