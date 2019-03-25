@@ -1,16 +1,9 @@
 ## Milestone: 2.3.0
 
-Due in <2018/7~2018/8>
-
-Status: on-going development
+Status: released
 
 planned features and improvements:
- * `done` added C macros for core module enhancements: [pr#1026](https://github.com/alibaba/tengine/pull/1026)
- * `done` added C macro for input body filter: [pr#1020](https://github.com/alibaba/tengine/pull/1020)
- * added C macros for other tengine enhancements
- * `done` merged nginx-1.15.x: [pr#1151](https://github.com/alibaba/tengine/pull/1151)
-
-Have merged patches for this new version: [2.3.0 pull requests](https://github.com/alibaba/tengine/milestone/13?closed=1)
+  * Have merged patches for this new version: [2.3.0 pull requests](https://github.com/alibaba/tengine/milestone/13?closed=1)
 
 ## Milestone: 2.2.2
 
