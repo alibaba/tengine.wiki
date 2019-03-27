@@ -1,3 +1,11 @@
+## Milestone: 2.3.1
+
+Status: on-going development
+
+planned features and improvements:
+
+Have merged patches for this new version: [2.3.1 pull requests](https://github.com/alibaba/tengine/milestone/14?closed=1)
+
 ## Milestone: 2.3.0
 
 Status: released
