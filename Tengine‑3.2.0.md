@@ -11,7 +11,7 @@ Tengine 3.2.0 将 nginx 核心从 1.24.0 升至 1.31.10，把主动健康检查�
 | 源&#8288;码 | 两条工作流均基于 `3.2.0` 标签构建，对应提交为 [`42db46458`](https://github.com/alibaba/tengine/commit/42db46458e57000ba51a2bb85e18b81a052cd092)，即 PR #2145 合入 `master` 的提交。 |
 | [软&#8288;件&#8288;包&#8288;构&#8288;建](https://github.com/alibaba/tengine/actions/runs/47383958768) | 82 项任务全部成功：1 项准备任务、40 项打包任务、40 项安装及重复 HTTP/3 和 HTTPS 握手验证，以及 1 项 Release 任务。工作流产出 184 个软件包及 6 个校验、签名和公钥文件。 |
 | [容&#8288;器&#8288;镜&#8288;像&#8288;构&#8288;建](https://github.com/alibaba/tengine/actions/runs/47383958754) | Debian 和 Alpine 镜像均通过 amd64、arm64 本地验证。由于 `push=false`，工作流跳过了按摘要推送、远端验证和清单发布。**这次运行没有发布镜像，也没有更新浮动标签。** |
-| [镜&#8288;像&#8288;发&#8288;布](https://github.com/alibaba/tengine/actions/runs/47519547399) | Release 正式发布后，同一 tag 上的这次运行推送了镜像：17 项任务全部成功，版本锁定标签与浮动标签均已创建，8 项匿名拉取验证通过。镜像已在 GHCR 上线。 |
+| [镜&#8288;像&#8288;发&#8288;布](https://github.com/alibaba/tengine/actions/runs/47519547399) | Release 正式发布后，同一 tag 上的这次运行推送了镜像：17 项任务全部成功，版本锁定标签与浮动标签均已创建，8 项镜像拉取与运行验证全部通过。镜像已在 GHCR 上线。 |
 
 ## 依赖版本
 
