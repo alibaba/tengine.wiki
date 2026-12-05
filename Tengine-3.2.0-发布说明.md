@@ -1,5 +1,3 @@
-# Tengine 3.2.0 发布说明
-
 [English](https://github.com/alibaba/tengine/releases/tag/3.2.0) | 简体中文
 
 Tengine 3.2.0 将 nginx 核心从 1.24.0 升至 1.31.10，把主动健康检查扩展到 TCP 后端，并支持通过 HTTP/2 代理到后端。发行版软件包和容器构建均包含 Tongsuo（NTLS/TLCP）、xquic（HTTP/3）和 OpenResty Lua 运行环境。本文覆盖自 **3.1.0** 以来的变更，并单列 **3.2.0-rc6** 之后的更新。
