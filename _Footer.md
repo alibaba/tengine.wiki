@@ -1,3 +1,3 @@
 Docker images for Tengine
 
-docker pull tekintian/alpine-tengine
+docker pull ghcr.io/alibaba/tengine:latest

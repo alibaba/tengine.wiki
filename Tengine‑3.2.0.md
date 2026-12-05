@@ -11,6 +11,7 @@ Tengine 3.2.0 将 nginx 核心从 1.24.0 升至 1.31.10，把主动健康检查�
 | 源&#8288;码 | 两条工作流均基于 `3.2.0` 标签构建，对应提交为 [`42db46458`](https://github.com/alibaba/tengine/commit/42db46458e57000ba51a2bb85e18b81a052cd092)，即 PR #2145 合入 `master` 的提交。 |
 | [软&#8288;件&#8288;包&#8288;构&#8288;建](https://github.com/alibaba/tengine/actions/runs/47383958768) | 82 项任务全部成功：1 项准备任务、40 项打包任务、40 项安装及重复 HTTP/3 和 HTTPS 握手验证，以及 1 项 Release 任务。工作流产出 184 个软件包及 6 个校验、签名和公钥文件。 |
 | [容&#8288;器&#8288;镜&#8288;像&#8288;构&#8288;建](https://github.com/alibaba/tengine/actions/runs/47383958754) | Debian 和 Alpine 镜像均通过 amd64、arm64 本地验证。由于 `push=false`，工作流跳过了按摘要推送、远端验证和清单发布。**这次运行没有发布镜像，也没有更新浮动标签。** |
+| [镜&#8288;像&#8288;发&#8288;布](https://github.com/alibaba/tengine/actions/runs/47519547399) | Release 正式发布后，同一 tag 上的这次运行推送了镜像：17 项任务全部成功，版本锁定标签与浮动标签均已创建，8 项匿名拉取验证通过。镜像已在 GHCR 上线。 |
 
 ## 依赖版本
 
@@ -98,7 +99,12 @@ apk add ./tengine-3.2.0_p20261204172214-r0.alpine324.x86_64.apk
 
 Perl 模块使用独立软件包 `tengine-module-perl`（Alpine 上为 `tengine-mod-perl`）。安装后，在主配置上下文中从模块目录加载 `ngx_http_perl_module.so`；RHEL 系列的模块目录为 `/usr/lib64/tengine/modules`。容器的 `-perl` 变体默认加载该模块，基础镜像不包含它。调试符号单独打包为 `-debuginfo` / `-debugsource`、`-dbgsym` 或 `-dbg`。
 
-下表是**镜像正式推送时使用的标签**，不能据此判断草稿构建已可拉取。镜像仓库为 `ghcr.io/alibaba/tengine`，每个发布标签均面向 amd64 和 arm64。
+镜像**已正式发布**，仓库为 `ghcr.io/alibaba/tengine`，下表每个标签均面向 amd64 和 arm64。
+
+```sh
+docker pull ghcr.io/alibaba/tengine:3.2.0
+docker pull ghcr.io/alibaba/tengine:3.2.0-alpine
+```
 
 | 基础系统 | 默认标签 | Perl 标签 |
 | :--- | :--- | :--- |
@@ -124,6 +130,8 @@ Perl 模块使用独立软件包 `tengine-module-perl`（Alpine 上为 `tengine-
    ```
 
 3. 对于 RPM，使用 `rpm --import tengine-packaging-key.asc` 导入已核实的公钥，再运行 `rpm --checksig "$pkg"`。对于 APK，先核实独立的 RSA 公钥 `tengine-packaging.rsa.pub`，再将其放入 `/etc/apk/keys/`；不要跳过 `apk` 的签名检查。DEB/`.ddeb` 不含包内发布签名，请使用已验签的校验清单验证文件。
+
+**EL7 兼容性说明：** EL7 软件包由该发行版较老的 rpmbuild 构建。很新的 RPM 验证器（如 RPM 6.x）对两个 EL7 服务端主包执行 `rpm --checksig` 会返回非零：其期望的现代头部与载荷摘要缺失，但 RSA/SHA512 签名本身校验通过，整文件 SHA-256 也与已签名清单一致。请在 EL7 原生 RPM 环境验签，或改用已签名的 `SHA256SUMS` 清单校验；不要跳过校验。
 
 ## 完整变更与致谢
 
