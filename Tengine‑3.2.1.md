@@ -133,6 +133,6 @@ docker pull ghcr.io/alibaba/tengine:3.2.1-alpine
 
 ## 致谢与新贡献者
 
-感谢 @lianglli 和 @iczero。@memN0ps（Palo Alto Networks Unit 42）向上游报告了 CVE&#8288;-2026&#8288;-&#8288;141133。各项贡献的署名见标签内变更日志，另见 [AUTHORS.te](https://github.com/alibaba/tengine/blob/3.2.1/AUTHORS.te) 和 [THANKS.te](https://github.com/alibaba/tengine/blob/3.2.1/THANKS.te)。
+感谢 [@lianglli](https://github.com/lianglli) 和 [@iczero](https://github.com/iczero)。[@memN0ps](https://github.com/memN0ps)（Palo Alto Networks Unit 42）向上游报告了 CVE&#8288;-2026&#8288;-&#8288;141133。各项贡献的署名见标签内变更日志，另见 [AUTHORS.te](https://github.com/alibaba/tengine/blob/3.2.1/AUTHORS.te) 和 [THANKS.te](https://github.com/alibaba/tengine/blob/3.2.1/THANKS.te)。
 
-* @iczero 通过 https://github.com/alibaba/tengine/pull/2149 完成首次贡献
+* [@iczero](https://github.com/iczero) 通过 https://github.com/alibaba/tengine/pull/2149 完成首次贡献
