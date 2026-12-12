@@ -1,6 +1,6 @@
 [English](https://github.com/alibaba/tengine/releases/tag/3.2.1) | 简体中文
 
-Tengine 3.2.1 将 nginx 核心从 1.31.10 升至 1.31.11，xquic 基线从 v1.9.8 升至 v1.9.9。这是一个维护与安全版本：核心升级带来五项 CVE 修复。发行版软件包和容器构建均包含 Tongsuo（NTLS/TLCP）、xquic（HTTP/3）和 OpenResty Lua 运行环境。本文覆盖自 **3.2.0** 以来的变更。
+Tengine 3.2.1 将 nginx 核心从 1.31.10 升至 1.31.11，xquic 基线从 v1.9.8 升至 v1.9.9。这是一个维护与安全版本：核心升级带来五项 CVE 修复，并修复了构建与 XQUIC/XUDP 监听方面的缺陷。发行版软件包和容器构建均包含 Tongsuo（NTLS/TLCP）、xquic（HTTP/3）和 OpenResty Lua 运行环境。本文覆盖自 **3.2.0** 以来的变更。
 
 ## 构建记录
 
@@ -49,13 +49,16 @@ Tengine 标签内的 3.2.1 变更日志列出 **5 个不同的 CVE 编号**，�
 
 上游 1.31.11 变更日志还列出 **CVE-2026-141135**（HTTP/3 配合 OCSP stapling 或 `ssl_ocsp` 时的释放后使用）。该编号仅影响 nginx 原生 HTTP/3 实现，Tengine 未构建该协议栈，**不受影响**。
 
-其他与运行维护有关的修复：
+## 缺陷修复
 
-* `root` 指令求值为空时，请求不再被错误处理。
-* HTTP/2 流量控制：`INITIAL_WINDOW_SIZE` 增量超出流窗口上限时，现在按连接错误（`FLOW_CTRL_ERROR`）处理，而不是逐个重置流。
-* 使用 3.5.0 之前的 OpenSSL 且尚未建立会话时，`$ssl_curve` 变量不再导致段错误。
-* 邮件代理模块 Auth-Wait 期间 `worker_shutdown_timeout` 现在能够生效。
-* resolver 的修复与改进，包括 DNS 名称长度校验。
+* 同步 nginx 1.31.11 的若干修复（lianglli）：
+  * `root` 指令求值为空时，请求不再被错误处理。
+  * HTTP/2 流量控制：`INITIAL_WINDOW_SIZE` 增量超出流窗口上限时，现在按连接错误（`FLOW_CTRL_ERROR`）处理，而不是逐个重置流。
+  * 使用 3.5.0 之前的 OpenSSL 且尚未建立会话时，`$ssl_curve` 变量不再导致段错误。
+  * 邮件代理模块 Auth-Wait 期间 `worker_shutdown_timeout` 现在能够生效。
+  * resolver 的修复与改进，包括 DNS 名称长度校验。
+* 以 `--with-pcre` 或 `--with-zlib` 指定源码目录构建时，在默认启用 PIE 的工具链下链接失败；随源码构建的 PCRE 与 zlib 库现在生成位置无关代码（lianglli）。
+* 多个虚拟服务器在同一 address:port 上启用 XQUIC 或 XUDP 时误报 "protocol options redefined" 告警：监听协议位域过窄，截断了 XQUIC 与 XUDP 协议位（iczero）。
 
 ## 从 3.2.0 升级
 
@@ -124,8 +127,12 @@ docker pull ghcr.io/alibaba/tengine:3.2.1-alpine
 
 **EL7 兼容性说明：** EL7 软件包由该发行版较老的 rpmbuild 构建。很新的 RPM 验证器（如 RPM 6.x）对两个 EL7 服务端主包执行 `rpm --checksig` 会返回非零：其期望的现代头部与载荷摘要缺失，但 RSA/SHA512 签名本身校验通过，整文件 SHA-256 也与已签名清单一致。请在 EL7 原生 RPM 环境验签，或改用已签名的 `SHA256SUMS` 清单校验；不要跳过校验。
 
-## 完整变更与致谢
+## 完整变更
 
 [3.2.0 至 3.2.1 的完整比较](https://github.com/alibaba/tengine/compare/3.2.0...3.2.1)包含 9 个提交。[英文变更日志](https://github.com/alibaba/tengine/blob/3.2.1/CHANGES.te)与[中文变更日志](https://github.com/alibaba/tengine/blob/3.2.1/CHANGES.cn)各有 6 个分组条目：1 项安全、3 项修复和 2 项行为或构建变更。这是条目数，不是独立漏洞数。
 
-感谢 lianglli 和 iczero。memN0ps（Palo Alto Networks Unit 42）向上游报告了 CVE-2026-141133。各项贡献的署名见标签内变更日志，另见 [AUTHORS.te](https://github.com/alibaba/tengine/blob/3.2.1/AUTHORS.te) 和 [THANKS.te](https://github.com/alibaba/tengine/blob/3.2.1/THANKS.te)。
+## 致谢与新贡献者
+
+感谢 @lianglli 和 @iczero。@memN0ps（Palo Alto Networks Unit 42）向上游报告了 CVE-2026-141133。各项贡献的署名见标签内变更日志，另见 [AUTHORS.te](https://github.com/alibaba/tengine/blob/3.2.1/AUTHORS.te) 和 [THANKS.te](https://github.com/alibaba/tengine/blob/3.2.1/THANKS.te)。
+
+* @iczero 通过 https://github.com/alibaba/tengine/pull/2149 完成首次贡献
