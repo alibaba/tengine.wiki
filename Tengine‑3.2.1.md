@@ -29,7 +29,7 @@ Tengine 3.2.1 将 nginx 核心从 1.31.10 升至 1.31.11，xquic 基线从 v1.9.
 
 | 范围 | 变更 | 合并请求 |
 | :--- | :--- | :--- |
-| 核&#8288;心&#8288;与&#8288;安&#8288;全 | nginx 从 1.31.10 升至 1.31.11，保留 Tengine 自定义模块。核心升级带来 CVE-2026-137663、CVE-2026-141128、CVE-2026-141132、CVE-2026-141133 和 CVE-2026-141138 的修复。 | [#2151](https://github.com/alibaba/tengine/pull/2151) |
+| 核&#8288;心&#8288;与&#8288;安&#8288;全 | nginx 从 1.31.10 升至 1.31.11，保留 Tengine 自定义模块。核心升级带来 CVE&#8288;-2026&#8288;-&#8288;137663、CVE&#8288;-2026&#8288;-&#8288;141128、CVE&#8288;-2026&#8288;-&#8288;141132、CVE&#8288;-2026&#8288;-&#8288;141133 和 CVE&#8288;-2026&#8288;-&#8288;141138 的修复。 | [#2151](https://github.com/alibaba/tengine/pull/2151) |
 | Q&#8288;U&#8288;I&#8288;C&#8288;依&#8288;赖 | 软件包与 CI 锁定的 xquic 基线从 v1.9.8 升至 v1.9.9，仍处于模块支持的同一代引擎级 CID 与连接设置接口范围内，模块源码无改动。 | [#2151](https://github.com/alibaba/tengine/pull/2151) |
 | 软&#8288;件&#8288;包&#8288;与&#8288;构&#8288;建 | 以 `--with-pcre`、`--with-zlib` 指定源码目录构建时，PCRE 与 zlib 现在生成位置无关代码，修复默认启用 PIE 的工具链下的链接失败。分块编码排空复用测试不再出现探测时序竞态。 | [#2148](https://github.com/alibaba/tengine/pull/2148) |
 | X&#8288;Q&#8288;U&#8288;I&#8288;C&#8288;/&#8288;X&#8288;U&#8288;D&#8288;P&#8288;监&#8288;听 | 多个虚拟服务器在同一 address:port 上启用 XQUIC 或 XUDP 时，不再误报 "protocol options redefined" 告警；原因是监听协议位域过窄，截断了 XQUIC 与 XUDP 协议位。 | [#2149](https://github.com/alibaba/tengine/pull/2149) |
@@ -41,13 +41,13 @@ Tengine 标签内的 3.2.1 变更日志列出 **5 个不同的 CVE 编号**，�
 
 | C&#8288;V&#8288;E | 3.2.1 记录的修复 |
 | :--- | :--- |
-| CVE-2026-137663 | 丢弃请求体期间创建子请求导致的释放后使用。 |
-| CVE-2026-141128 | 使用 TLSv1.3 时，连接带着未完成的写操作进入 keepalive 状态导致的段错误。 |
-| CVE-2026-141132 | 启用 `underscores_in_headers` 时，向 FastCGI、SCGI 或 uwsgi 后端代理特制请求导致的缓冲区溢出。 |
-| CVE-2026-141133 | `root` 或 `alias` 使用的变量可能含空字符时，通过 `$document_root` 泄露未初始化内存。感谢 memN0ps（Palo Alto Networks Unit 42）。 |
-| CVE-2026-141138 | `ngx_http_mp4_module` 处理特制 mp4 文件时的缓冲区溢出。 |
+| CVE&#8288;-2026&#8288;-&#8288;137663 | 丢弃请求体期间创建子请求导致的释放后使用。 |
+| CVE&#8288;-2026&#8288;-&#8288;141128 | 使用 TLSv1.3 时，连接带着未完成的写操作进入 keepalive 状态导致的段错误。 |
+| CVE&#8288;-2026&#8288;-&#8288;141132 | 启用 `underscores_in_headers` 时，向 FastCGI、SCGI 或 uwsgi 后端代理特制请求导致的缓冲区溢出。 |
+| CVE&#8288;-2026&#8288;-&#8288;141133 | `root` 或 `alias` 使用的变量可能含空字符时，通过 `$document_root` 泄露未初始化内存。感谢 memN0ps（Palo Alto Networks Unit 42）。 |
+| CVE&#8288;-2026&#8288;-&#8288;141138 | `ngx_http_mp4_module` 处理特制 mp4 文件时的缓冲区溢出。 |
 
-上游 1.31.11 变更日志还列出 **CVE-2026-141135**（HTTP/3 配合 OCSP stapling 或 `ssl_ocsp` 时的释放后使用）。该编号仅影响 nginx 原生 HTTP/3 实现，Tengine 未构建该协议栈，**不受影响**。
+上游 1.31.11 变更日志还列出 **CVE&#8288;-2026&#8288;-&#8288;141135**（HTTP/3 配合 OCSP stapling 或 `ssl_ocsp` 时的释放后使用）。该编号仅影响 nginx 原生 HTTP/3 实现，Tengine 未构建该协议栈，**不受影响**。
 
 ## 缺陷修复
 
@@ -133,6 +133,6 @@ docker pull ghcr.io/alibaba/tengine:3.2.1-alpine
 
 ## 致谢与新贡献者
 
-感谢 @lianglli 和 @iczero。@memN0ps（Palo Alto Networks Unit 42）向上游报告了 CVE-2026-141133。各项贡献的署名见标签内变更日志，另见 [AUTHORS.te](https://github.com/alibaba/tengine/blob/3.2.1/AUTHORS.te) 和 [THANKS.te](https://github.com/alibaba/tengine/blob/3.2.1/THANKS.te)。
+感谢 @lianglli 和 @iczero。@memN0ps（Palo Alto Networks Unit 42）向上游报告了 CVE&#8288;-2026&#8288;-&#8288;141133。各项贡献的署名见标签内变更日志，另见 [AUTHORS.te](https://github.com/alibaba/tengine/blob/3.2.1/AUTHORS.te) 和 [THANKS.te](https://github.com/alibaba/tengine/blob/3.2.1/THANKS.te)。
 
 * @iczero 通过 https://github.com/alibaba/tengine/pull/2149 完成首次贡献
