@@ -1,6 +1,6 @@
 [English](https://github.com/alibaba/tengine/releases/tag/3.2.1) | 简体中文
 
-Tengine 3.2.1 将 nginx 核心从 1.31.10 升至 1.31.11，xquic 基线从 v1.9.8 升至 v1.9.9。这是一个维护与安全版本：核心升级带来五项 CVE 修复，HTTP/3 继续由 XQUIC 提供，而非 nginx 原生 QUIC 协议栈。发行版软件包和容器构建均包含 Tongsuo（NTLS/TLCP）、xquic（HTTP/3）和 OpenResty Lua 运行环境。本文覆盖自 **3.2.0** 以来的变更。
+Tengine 3.2.1 将 nginx 核心从 1.31.10 升至 1.31.11，xquic 基线从 v1.9.8 升至 v1.9.9。这是一个维护与安全版本：核心升级带来五项 CVE 修复。发行版软件包和容器构建均包含 Tongsuo（NTLS/TLCP）、xquic（HTTP/3）和 OpenResty Lua 运行环境。本文覆盖自 **3.2.0** 以来的变更。
 
 ## 构建记录
 
@@ -23,13 +23,13 @@ Tengine 3.2.1 将 nginx 核心从 1.31.10 升至 1.31.11，xquic 基线从 v1.9.
 | ngx_http_lua_module | 0.10.29，支持 PCRE2 |
 | LuaJIT / lua-resty-core | OpenResty luajit2 v2.1-20260724 / lua-resty-core v0.1.32 |
 
-[锁定的依赖版本](https://github.com/alibaba/tengine/blob/3.2.1/packages/build/deps.env)适用于软件包和容器的构建配方，不适用于基础源码构建。这些配方静态链接 Tongsuo，因此升级系统 OpenSSL 不会更新这些产物中的 TLS 实现。Tengine 使用 xquic，而非 nginx 原生 QUIC 协议栈；xquic 库中的功能也不一定通过 Tengine 对外提供。
+[锁定的依赖版本](https://github.com/alibaba/tengine/blob/3.2.1/packages/build/deps.env)适用于软件包和容器的构建配方，不适用于基础源码构建。这些配方静态链接 Tongsuo，因此升级系统 OpenSSL 不会更新这些产物中的 TLS 实现。xquic 库中的功能也不一定通过 Tengine 对外提供。
 
 ## 自 3.2.0 以来的变化
 
 | 范围 | 变更 | 合并请求 |
 | :--- | :--- | :--- |
-| 核&#8288;心&#8288;与&#8288;安&#8288;全 | nginx 从 1.31.10 升至 1.31.11，保留 Tengine 自定义模块。核心升级带来 CVE-2026-137663、CVE-2026-141128、CVE-2026-141132、CVE-2026-141133 和 CVE-2026-141138 的修复。HTTP/3 继续由 XQUIC 提供，不引入 nginx 原生 QUIC 协议栈。 | [#2151](https://github.com/alibaba/tengine/pull/2151) |
+| 核&#8288;心&#8288;与&#8288;安&#8288;全 | nginx 从 1.31.10 升至 1.31.11，保留 Tengine 自定义模块。核心升级带来 CVE-2026-137663、CVE-2026-141128、CVE-2026-141132、CVE-2026-141133 和 CVE-2026-141138 的修复。 | [#2151](https://github.com/alibaba/tengine/pull/2151) |
 | Q&#8288;U&#8288;I&#8288;C&#8288;依&#8288;赖 | 软件包与 CI 锁定的 xquic 基线从 v1.9.8 升至 v1.9.9，仍处于模块支持的同一代引擎级 CID 与连接设置接口范围内，模块源码无改动。 | [#2151](https://github.com/alibaba/tengine/pull/2151) |
 | 软&#8288;件&#8288;包&#8288;与&#8288;构&#8288;建 | 以 `--with-pcre`、`--with-zlib` 指定源码目录构建时，PCRE 与 zlib 现在生成位置无关代码，修复默认启用 PIE 的工具链下的链接失败。分块编码排空复用测试不再出现探测时序竞态。 | [#2148](https://github.com/alibaba/tengine/pull/2148) |
 | X&#8288;Q&#8288;U&#8288;I&#8288;C&#8288;/&#8288;X&#8288;U&#8288;D&#8288;P&#8288;监&#8288;听 | 多个虚拟服务器在同一 address:port 上启用 XQUIC 或 XUDP 时，不再误报 "protocol options redefined" 告警；原因是监听协议位域过窄，截断了 XQUIC 与 XUDP 协议位。 | [#2149](https://github.com/alibaba/tengine/pull/2149) |
@@ -47,7 +47,7 @@ Tengine 标签内的 3.2.1 变更日志列出 **5 个不同的 CVE 编号**，�
 | CVE-2026-141133 | `root` 或 `alias` 使用的变量可能含空字符时，通过 `$document_root` 泄露未初始化内存。感谢 memN0ps（Palo Alto Networks Unit 42）。 |
 | CVE-2026-141138 | `ngx_http_mp4_module` 处理特制 mp4 文件时的缓冲区溢出。 |
 
-上游 1.31.11 变更日志还列出 **CVE-2026-141135**（HTTP/3 配合 OCSP stapling 或 `ssl_ocsp` 时的释放后使用）。该编号仅影响 nginx 原生 HTTP/3 实现，Tengine 未构建该协议栈，**不受影响**。nginx 原生 QUIC 实现的修复也不能作为 xquic 已修复相同问题的依据。
+上游 1.31.11 变更日志还列出 **CVE-2026-141135**（HTTP/3 配合 OCSP stapling 或 `ssl_ocsp` 时的释放后使用）。该编号仅影响 nginx 原生 HTTP/3 实现，Tengine 未构建该协议栈，**不受影响**。
 
 其他与运行维护有关的修复：
 
